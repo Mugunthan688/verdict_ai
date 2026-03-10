@@ -1,0 +1,319 @@
+/**
+ * graph.js
+ * Renders an interactive SVG network graph for the entity relationship view.
+ * Pure vanilla JS — no external libraries.
+ * Called by dashboard.js → renderNetworkGraph(networkData)
+ */
+
+/* ── Config ───────────────────────────────────────────────── */
+const NODE_COLORS = {
+  COMPANY:       '#00d4ff',
+  DIRECTOR:      '#00e5a0',
+  RELATED_PARTY: '#ffab00',
+  ADDRESS:       '#a78bfa',
+  TRANSACTION:   '#fb923c',
+};
+
+const NODE_RADIUS = {
+  COMPANY:       28,
+  DIRECTOR:      18,
+  RELATED_PARTY: 20,
+  ADDRESS:       16,
+  TRANSACTION:   17,
+};
+
+const NODE_ICONS = {
+  COMPANY:       '🏢',
+  DIRECTOR:      '👤',
+  RELATED_PARTY: '🔗',
+  ADDRESS:       '📍',
+  TRANSACTION:   '💳',
+};
+
+const EDGE_COLORS = {
+  DIRECTS:       '#00e5a0',
+  RELATED_TO:    '#ffab00',
+  REGISTERED_AT: '#a78bfa',
+  TRANSACTS_WITH:'#fb923c',
+};
+
+/* ── Force-directed layout ────────────────────────────────── */
+function buildLayout(nodes, edges, width, height) {
+  const cx = width / 2;
+  const cy = height / 2;
+
+  // Assign starting positions in concentric rings by type
+  const typeOrder = ['COMPANY', 'DIRECTOR', 'RELATED_PARTY', 'ADDRESS', 'TRANSACTION'];
+  const rings = { COMPANY: 0, DIRECTOR: 1, RELATED_PARTY: 1, ADDRESS: 2, TRANSACTION: 2 };
+  const radii  = [0, Math.min(width, height) * 0.26, Math.min(width, height) * 0.42];
+
+  const typeCounts = {};
+  const typeIndex  = {};
+  nodes.forEach(n => {
+    typeCounts[n.type] = (typeCounts[n.type] || 0) + 1;
+  });
+
+  const positions = {};
+  nodes.forEach(n => {
+    const ring   = rings[n.type] ?? 2;
+    const r      = radii[ring] ?? radii[2];
+    const idx    = typeIndex[n.type] || 0;
+    const count  = typeCounts[n.type] || 1;
+    const angle  = (2 * Math.PI * idx / count) - Math.PI / 2;
+    typeIndex[n.type] = idx + 1;
+
+    positions[n.id] = {
+      x: r === 0 ? cx : cx + r * Math.cos(angle),
+      y: r === 0 ? cy : cy + r * Math.sin(angle),
+      vx: 0, vy: 0,
+      ...n,
+    };
+  });
+
+  // Simple force iterations
+  const iterations = 80;
+  const repulsion  = 900;
+  const attraction = 0.08;
+  const damping    = 0.7;
+
+  for (let i = 0; i < iterations; i++) {
+    const pArr = Object.values(positions);
+
+    // Repulsion between all nodes
+    for (let a = 0; a < pArr.length; a++) {
+      for (let b = a + 1; b < pArr.length; b++) {
+        const pa = pArr[a], pb = pArr[b];
+        const dx = pa.x - pb.x;
+        const dy = pa.y - pb.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        const force = repulsion / (dist * dist);
+        pa.vx += (dx / dist) * force;
+        pa.vy += (dy / dist) * force;
+        pb.vx -= (dx / dist) * force;
+        pb.vy -= (dy / dist) * force;
+      }
+    }
+
+    // Attraction along edges
+    edges.forEach(e => {
+      const ps = positions[e.source], pt = positions[e.target];
+      if (!ps || !pt) return;
+      const dx = pt.x - ps.x;
+      const dy = pt.y - ps.y;
+      ps.vx += dx * attraction;
+      ps.vy += dy * attraction;
+      pt.vx -= dx * attraction;
+      pt.vy -= dy * attraction;
+    });
+
+    // Integrate + damp + clamp
+    pArr.forEach(p => {
+      if (p.type === 'COMPANY') return; // Pin company node
+      p.vx *= damping;
+      p.vy *= damping;
+      p.x = Math.max(40, Math.min(width - 40, p.x + p.vx));
+      p.y = Math.max(40, Math.min(height - 40, p.y + p.vy));
+    });
+  }
+
+  return positions;
+}
+
+/* ── SVG Helpers ──────────────────────────────────────────── */
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  return el;
+}
+
+function truncate(str, max = 14) {
+  return str && str.length > max ? str.slice(0, max) + '…' : (str || '');
+}
+
+/* ── Main Renderer ────────────────────────────────────────── */
+function renderNetworkGraph(networkData) {
+  const container = document.getElementById('network-canvas');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  if (!networkData) {
+    container.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-family:\'Space Mono\',monospace;font-size:0.75rem;">No network data available</div>';
+    return;
+  }
+
+  let { nodes = [], edges = [] } = networkData;
+
+  if (nodes.length === 0) {
+    container.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-family:\'Space Mono\',monospace;font-size:0.75rem;">No entities to display</div>';
+    return;
+  }
+
+  const width  = container.clientWidth  || 860;
+  const height = container.clientHeight || 360;
+
+  const svg = svgEl('svg', {
+    width: '100%', height: '100%',
+    viewBox: `0 0 ${width} ${height}`,
+    style: 'overflow:visible;',
+  });
+
+  // Defs: arrowhead + glow filter
+  const defs = svgEl('defs');
+
+  Object.entries(EDGE_COLORS).forEach(([type, color]) => {
+    const marker = svgEl('marker', {
+      id: `arrow-${type}`, markerWidth: '8', markerHeight: '6',
+      refX: '6', refY: '3', orient: 'auto',
+    });
+    const poly = svgEl('polygon', {
+      points: '0 0, 8 3, 0 6',
+      fill: color, opacity: '0.7',
+    });
+    marker.appendChild(poly);
+    defs.appendChild(marker);
+  });
+
+  // Glow filter
+  const filter = svgEl('filter', { id: 'glow', x: '-30%', y: '-30%', width: '160%', height: '160%' });
+  const blur = svgEl('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: '3', result: 'blur' });
+  const merge = svgEl('feMerge');
+  const m1 = svgEl('feMergeNode', { in: 'blur' });
+  const m2 = svgEl('feMergeNode', { in: 'SourceGraphic' });
+  merge.appendChild(m1); merge.appendChild(m2);
+  filter.appendChild(blur); filter.appendChild(merge);
+  defs.appendChild(filter);
+  svg.appendChild(defs);
+
+  // Layout
+  const positions = buildLayout(nodes, edges, width, height);
+
+  // ── Draw Edges ─────────────────────────────────────────────
+  const edgeGroup = svgEl('g', { class: 'edges' });
+
+  edges.forEach(e => {
+    const ps = positions[e.source];
+    const pt = positions[e.target];
+    if (!ps || !pt) return;
+
+    const color = EDGE_COLORS[e.type] || '#334155';
+
+    const line = svgEl('line', {
+      x1: ps.x, y1: ps.y, x2: pt.x, y2: pt.y,
+      stroke: color,
+      'stroke-width': Math.min(2.5, 0.8 + (e.weight || 1) * 0.4),
+      'stroke-opacity': '0.45',
+      'marker-end': `url(#arrow-${e.type})`,
+    });
+    edgeGroup.appendChild(line);
+  });
+
+  svg.appendChild(edgeGroup);
+
+  // ── Draw Nodes ─────────────────────────────────────────────
+  const nodeGroup = svgEl('g', { class: 'nodes' });
+  const tooltip   = document.createElement('div');
+  tooltip.style.cssText = `
+    position:absolute; background:#0f1e36; border:1px solid rgba(0,212,255,0.3);
+    color:#e8f0fe; padding:8px 12px; border-radius:8px; font-size:0.7rem;
+    font-family:'Space Mono',monospace; pointer-events:none; display:none;
+    z-index:100; max-width:200px; box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  `;
+  container.style.position = 'relative';
+  container.appendChild(tooltip);
+
+  nodes.forEach(n => {
+    const p = positions[n.id];
+    if (!p) return;
+
+    const color  = NODE_COLORS[n.type]  || '#94a3b8';
+    const radius = NODE_RADIUS[n.type]  || 16;
+    const isRoot = n.type === 'COMPANY';
+
+    const g = svgEl('g', {
+      transform: `translate(${p.x},${p.y})`,
+      style: 'cursor:pointer;',
+    });
+
+    // Outer glow ring for company
+    if (isRoot) {
+      const ring = svgEl('circle', {
+        r: radius + 10, fill: 'none',
+        stroke: color, 'stroke-width': '1',
+        'stroke-opacity': '0.25',
+        'stroke-dasharray': '4 3',
+      });
+      g.appendChild(ring);
+    }
+
+    // Risk halo
+    if (n.risk_flags && n.risk_flags.length > 0) {
+      const halo = svgEl('circle', {
+        r: radius + 6, fill: 'none',
+        stroke: '#ff3d6b', 'stroke-width': '1.5',
+        'stroke-opacity': '0.5',
+      });
+      g.appendChild(halo);
+    }
+
+    // Main circle
+    const circle = svgEl('circle', {
+      r: radius,
+      fill: isRoot ? `rgba(0,212,255,0.18)` : `${color}18`,
+      stroke: color,
+      'stroke-width': isRoot ? '2' : '1.5',
+      filter: isRoot ? 'url(#glow)' : '',
+    });
+    g.appendChild(circle);
+
+    // Emoji icon
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    icon.setAttribute('text-anchor', 'middle');
+    icon.setAttribute('dominant-baseline', 'central');
+    icon.setAttribute('font-size', isRoot ? '14' : '11');
+    icon.setAttribute('y', '0');
+    icon.textContent = NODE_ICONS[n.type] || '◎';
+    g.appendChild(icon);
+
+    // Label below
+    const label = svgEl('text', {
+      'text-anchor': 'middle',
+      'dominant-baseline': 'hanging',
+      y: radius + 6,
+      fill: n.type === 'COMPANY' ? '#00d4ff' : '#8fa8c8',
+      'font-size': '9',
+      'font-family': "'Space Mono', monospace",
+    });
+    label.textContent = truncate(n.label, isRoot ? 18 : 12);
+    g.appendChild(label);
+
+    // Hover tooltip
+    g.addEventListener('mouseenter', (e) => {
+      const rect = container.getBoundingClientRect();
+      const flags = n.risk_flags?.length ? `<br>⚑ ${n.risk_flags.join(', ')}` : '';
+      tooltip.innerHTML = `<strong>${n.label}</strong><br><span style="color:${color}">${n.type}</span>${flags}`;
+      tooltip.style.display = 'block';
+      tooltip.style.left = (p.x + 20) + 'px';
+      tooltip.style.top  = (p.y - 10) + 'px';
+    });
+
+    g.addEventListener('mouseleave', () => {
+      tooltip.style.display = 'none';
+    });
+
+    // Click: pulse animation
+    g.addEventListener('click', () => {
+      circle.style.transition = 'r 0.15s';
+      circle.setAttribute('r', radius * 1.3);
+      setTimeout(() => circle.setAttribute('r', radius), 200);
+    });
+
+    nodeGroup.appendChild(g);
+  });
+
+  svg.appendChild(nodeGroup);
+  container.appendChild(svg);
+}
+
+// Also expose for direct call
+window.renderNetworkGraph = renderNetworkGraph;

@@ -1,0 +1,22 @@
+Phase 1 → Backend foundation
+Phase 2 → Financial analysis engines
+Phase 3 → AI verdict system
+Phase 4 → Frontend dashboard
+Phase 5 → Demo polish & outputs
+
+6 modules
+1. Document Upload
+2. Document Parser
+3. Golden Triangle Engine
+4. Missing Pulse Detector
+5. Credit Score Engine
+6. Stress Testing + Verdict
+
+Project folder setup
+verdict-ai/ │ ├── backend/ │   │ │   ├── main.py │   ├── config.py │   ├── requirements.txt │   │ │   ├── api/ │   │   ├── upload_api.py │   │   ├── analysis_api.py │   │   └── verdict_api.py │   │ │   ├── services/ │   │   ├── document_parser.py │   │   ├── golden_triangle.py │   │   ├── pulse_detector.py │   │   ├── score_engine.py │   │   ├── stress_test.py │   │   ├── network_graph.py │   │   └── verdict_generator.py │   │ │   ├── models/ │   │   └── financial_model.py │   │ │   ├── utils/ │   │   ├── calculations.py │   │   └── helpers.py │   │ │   └── data/ │       ├── sector_benchmarks.json │       └── sample_inputs.json │ │ ├── frontend/ │   │ │   ├── index.html │   ├── dashboard.html │   │ │   ├── css/ │   │   └── style.css │   │ │   ├── js/ │   │   ├── upload.js │   │   ├── dashboard.js │   │   ├── stress_slider.js │   │   └── graph.js │   │ │   └── assets/ │       └── logo.png │ │ ├── sample_documents/ │   ├── gst_sample.pdf │   ├── bank_statement_sample.pdf │   └── pnl_sample.pdf │ │ ├── outputs/ │   ├── generated_cam.pdf │   └── analysis_report.json │ │ ├── README.md └── run_project.md
+
+
+
+
+
+

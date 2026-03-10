@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDICT — AI Credit Forensics & Decision Engine</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay">
+  <div class="loader-ring"></div>
+  <div class="loader-text" id="loader-text">Initializing Analysis Engine</div>
+  <div class="loader-steps">
+    <div class="loader-step" id="step-1"><div class="step-dot"></div> Parsing documents</div>
+    <div class="loader-step" id="step-2"><div class="step-dot"></div> Running Golden Triangle analysis</div>
+    <div class="loader-step" id="step-3"><div class="step-dot"></div> Detecting pulse signals</div>
+    <div class="loader-step" id="step-4"><div class="step-dot"></div> Stress testing cash flows</div>
+    <div class="loader-step" id="step-5"><div class="step-dot"></div> Mapping network graph</div>
+    <div class="loader-step" id="step-6"><div class="step-dot"></div> Generating final verdict</div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<div class="page-wrapper">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon">⚖️</div>
+      <div>
+        <div class="brand-name">VERDICT</div>
+        <div class="brand-sub">AI Credit Forensics</div>
+      </div>
+    </a>
+    <div class="nav-status">
+      <div class="status-dot"></div>
+      System Operational
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">🔍 Forensic Credit Intelligence</div>
+    <h1 class="hero-title">
+      Credit Risk Analysis<br>
+      <span class="gradient-text">in 10 Minutes</span>
+    </h1>
+    <p class="hero-subtitle">
+      VERDICT cross-verifies GST returns, bank statements, and P&amp;L data
+      to deliver a forensic, stress-tested credit verdict — powered by AI.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">3</span>
+        <span class="hero-stat-label">Data Sources</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">4</span>
+        <span class="hero-stat-label">Analysis Modules</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">10<span style="font-size:1rem">min</span></span>
+        <span class="hero-stat-label">Time to Verdict</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">AI</span>
+        <span class="hero-stat-label">Powered Engine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload Section -->
+  <section class="upload-section">
+    <div class="section-header">
+      <h2 class="section-title">Upload Financial Documents</h2>
+      <p class="section-sub">Upload PDFs for automated forensic extraction — or proceed with manual input below.</p>
+    </div>
+
+    <!-- Document Upload Boxes -->
+    <div class="upload-grid">
+
+      <div class="upload-box animate-in" id="gst-upload-box"
+           onclick="document.getElementById('gst-file').click()"
+           ondragover="handleDragOver(event, 'gst-upload-box')"
+           ondragleave="handleDragLeave('gst-upload-box')"
+           ondrop="handleDrop(event, 'gst-file-input', 'gst-upload-box')">
+        <div class="upload-check">✓</div>
+        <span class="upload-icon">📊</span>
+        <div class="upload-box-title">GST Statement</div>
+        <div class="upload-box-sub">GSTR-1 / GSTR-3B / Annual Return</div>
+        <div class="upload-file-name" id="gst-file-name">Drop PDF or click to upload</div>
+        <input type="file" id="gst-file" accept=".pdf" style="display:none"
+               onchange="handleFileSelect(this, 'gst-upload-box', 'gst-file-name', 'gst')" />
+      </div>
+
+      <div class="upload-box animate-in" id="bank-upload-box"
+           onclick="document.getElementById('bank-file').click()"
+           ondragover="handleDragOver(event, 'bank-upload-box')"
+           ondragleave="handleDragLeave('bank-upload-box')"
+           ondrop="handleDrop(event, 'bank-file-input', 'bank-upload-box')">
+        <div class="upload-check">✓</div>
+        <span class="upload-icon">🏦</span>
+        <div class="upload-box-title">Bank Statement</div>
+        <div class="upload-box-sub">Last 12 months account statement</div>
+        <div class="upload-file-name" id="bank-file-name">Drop PDF or click to upload</div>
+        <input type="file" id="bank-file" accept=".pdf" style="display:none"
+               onchange="handleFileSelect(this, 'bank-upload-box', 'bank-file-name', 'bank')" />
+      </div>
+
+      <div class="upload-box animate-in" id="pl-upload-box"
+           onclick="document.getElementById('pl-file').click()"
+           ondragover="handleDragOver(event, 'pl-upload-box')"
+           ondragleave="handleDragLeave('pl-upload-box')"
+           ondrop="handleDrop(event, 'pl-file-input', 'pl-upload-box')">
+        <div class="upload-check">✓</div>
+        <span class="upload-icon">📈</span>
+        <div class="upload-box-title">P&amp;L Statement</div>
+        <div class="upload-box-sub">Profit &amp; Loss / Annual Report</div>
+        <div class="upload-file-name" id="pl-file-name">Drop PDF or click to upload</div>
+        <input type="file" id="pl-file" accept=".pdf" style="display:none"
+               onchange="handleFileSelect(this, 'pl-upload-box', 'pl-file-name', 'pl')" />
+      </div>
+
+    </div>
+
+    <!-- Company Info Form -->
+    <div class="company-form animate-in">
+      <div style="margin-bottom:18px;">
+        <span class="label-tag">Company Details</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Company Name *</label>
+          <input class="form-input" type="text" id="company-name"
+                 placeholder="e.g. Acme Manufacturing Pvt Ltd" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sector *</label>
+          <select class="form-select" id="company-sector">
+            <option value="">Select sector…</option>
+            <option value="manufacturing">Manufacturing</option>
+            <option value="trading">Trading & Distribution</option>
+            <option value="retail">Retail</option>
+            <option value="services">Services</option>
+            <option value="it">Information Technology</option>
+            <option value="textile">Textile & Apparel</option>
+            <option value="steel">Steel & Metals</option>
+            <option value="chemical">Chemical & Pharma</option>
+            <option value="food_processing">Food Processing & FMCG</option>
+            <option value="construction">Construction</option>
+            <option value="finance">Finance & NBFC</option>
+            <option value="agriculture">Agriculture</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Loan Purpose</label>
+          <input class="form-input" type="text" id="loan-purpose"
+                 placeholder="e.g. Working Capital" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">GST Revenue (₹) *</label>
+          <input class="form-input" type="number" id="gst-revenue"
+                 placeholder="e.g. 100000000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bank Credits (₹) *</label>
+          <input class="form-input" type="number" id="bank-credits"
+                 placeholder="e.g. 95000000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">P&amp;L Net Sales (₹) *</label>
+          <input class="form-input" type="number" id="pl-sales"
+                 placeholder="e.g. 98000000" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">EBITDA (₹)</label>
+          <input class="form-input" type="number" id="ebitda"
+                 placeholder="e.g. 18000000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total Debt (₹)</label>
+          <input class="form-input" type="number" id="total-debt"
+                 placeholder="e.g. 40000000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Interest Expense (₹)</label>
+          <input class="form-input" type="number" id="interest-expense"
+                 placeholder="e.g. 4800000" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Loan Amount (₹)</label>
+          <input class="form-input" type="number" id="loan-amount"
+                 placeholder="e.g. 15000000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">CIBIL Score</label>
+          <input class="form-input" type="number" id="cibil-score"
+                 placeholder="300 – 900" min="300" max="900" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Directors (comma-separated)</label>
+          <input class="form-input" type="text" id="directors"
+                 placeholder="e.g. Rajesh Kumar, Priya Sharma" />
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="analyze-row animate-in">
+      <button class="btn btn-analyze" id="analyze-btn" onclick="startAnalysis()">
+        ⚡ Analyze Company
+      </button>
+      <button class="btn btn-outline" onclick="fillMockData()">
+        🧪 Load Sample Data
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">VERDICT v1.0.0 — AI Credit Forensics Engine</div>
+    <div class="footer-right">Built for hackathon demonstration</div>
+  </footer>
+
+</div>
+
+<script src="js/upload.js"></script>
+</body>
+</html>

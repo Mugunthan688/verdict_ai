@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "description": "Sample test inputs for all VERDICT AI API endpoints.",
+    "endpoints": {
+      "upload":   "POST /upload/upload_document   — use a real PDF file, not this JSON",
+      "analysis": "POST /analysis/financial_analysis — use samples under 'financial_analysis'",
+      "verdict":  "POST /verdict/verdict            — use samples under 'verdict'"
+    },
+    "currency": "INR",
+    "unit": "absolute"
+  },
+
+  "financial_analysis": {
+
+    "sample_1_manufacturing_healthy": {
+      "_description": "Healthy mid-size manufacturing company. Expect STRONG verdict.",
+      "company_name": "Acme Manufacturing Pvt Ltd",
+      "sector": "manufacturing",
+      "gst_revenue":   100000000,
+      "bank_credits":   95000000,
+      "pl_sales":       98000000,
+      "ebitda":         18000000,
+      "total_debt":     40000000,
+      "interest_expense": 4800000,
+      "net_cash_flow":  14000000,
+      "loan_amount":    15000000,
+      "revenue_shock_percent": 20,
+      "electricity_cost":  6000000,
+      "maintenance_capex": 4000000,
+      "environmental_expense": 800000,
+      "directors": ["Rajesh Kumar", "Priya Sharma", "Amit Patel"],
+      "registered_address": "Plot 14, Industrial Estate, Pune - 411018, Maharashtra",
+      "related_parties": ["Acme Exports Pvt Ltd"],
+      "bank_transactions": [
+        { "counterparty": "HDFC Bank Ltd",         "amount": 15000000, "type": "CREDIT", "date": "2024-01-10" },
+        { "counterparty": "Raw Material Suppliers", "amount": 8000000,  "type": "DEBIT",  "date": "2024-01-15" },
+        { "counterparty": "Acme Exports Pvt Ltd",  "amount": 3000000,  "type": "CREDIT", "date": "2024-01-20" },
+        { "counterparty": "Utility Board",         "amount": 500000,   "type": "DEBIT",  "date": "2024-01-25" }
+      ]
+    },
+
+    "sample_2_trading_moderate": {
+      "_description": "Mid-size trading firm with moderate signals. Expect MODERATE verdict.",
+      "company_name": "Sunrise Traders Pvt Ltd",
+      "sector": "trading",
+      "gst_revenue":   50000000,
+      "bank_credits":  38000000,
+      "pl_sales":      47000000,
+      "ebitda":         3500000,
+      "total_debt":    20000000,
+      "interest_expense": 2400000,
+      "net_cash_flow":  2000000,
+      "loan_amount":   10000000,
+      "revenue_shock_percent": 25,
+      "electricity_cost":  600000,
+      "maintenance_capex": 200000,
+      "environmental_expense": null,
+      "directors": ["Suresh Mehta", "Kavita Rao"],
+      "registered_address": "23 Commercial Complex, MG Road, Mumbai - 400001, Maharashtra",
+      "related_parties": ["Sunrise Logistics", "Mehta HUF"],
+      "bank_transactions": [
+        { "counterparty": "SBI",                    "amount": 10000000, "type": "CREDIT", "date": "2024-02-05" },
+        { "counterparty": "Wholesale Supplier Co",  "amount": 7000000,  "type": "DEBIT",  "date": "2024-02-10" },
+        { "counterparty": "Sunrise Logistics",      "amount": 2000000,  "type": "DEBIT",  "date": "2024-02-15" }
+      ]
+    },
+
+    "sample_3_manufacturing_high_risk": {
+      "_description": "Struggling manufacturer with diverging financials. Expect WEAK verdict.",
+      "company_name": "Red Flag Industries Pvt Ltd",
+      "sector": "manufacturing",
+      "gst_revenue":   80000000,
+      "bank_credits":  40000000,
+      "pl_sales":      55000000,
+      "ebitda":         2000000,
+      "total_debt":   120000000,
+      "interest_expense": 14400000,
+      "net_cash_flow": -3000000,
+      "loan_amount":   50000000,
+      "revenue_shock_percent": 20,
+      "electricity_cost": null,
+      "maintenance_capex": null,
+      "environmental_expense": null,
+      "directors": [
+        "Vikram Singh", "Anita Joshi", "Deepak Nair", "Kavita Shah",
+        "Ravi Verma", "Pooja Gupta", "Sanjay Patel", "Meena Iyer"
+      ],
+      "registered_address": "12 MG Road",
+      "related_parties": [
+        "Red Flag Exports Pvt Ltd",
+        "Red Flag Trading Co",
+        "Singh Family Trust",
+        "VK Enterprises",
+        "Anita Finance Pvt Ltd",
+        "Deepak Infra Ltd"
+      ],
+      "bank_transactions": [
+        { "counterparty": "Red Flag Exports Pvt Ltd", "amount": 15000000, "type": "DEBIT",  "date": "2024-03-01" },
+        { "counterparty": "Red Flag Exports Pvt Ltd", "amount": 12000000, "type": "DEBIT",  "date": "2024-03-08" },
+        { "counterparty": "Unknown Beneficiary",      "amount": 25000000, "type": "DEBIT",  "date": "2024-03-10" },
+        { "counterparty": "Cash Withdrawal",          "amount": 5000000,  "type": "DEBIT",  "date": "2024-03-12" }
+      ]
+    },
+
+    "sample_4_it_company": {
+      "_description": "IT services company — asset light, high margin profile.",
+      "company_name": "NexGen Software Solutions Pvt Ltd",
+      "sector": "it",
+      "gst_revenue":   30000000,
+      "bank_credits":  28500000,
+      "pl_sales":      29000000,
+      "ebitda":         8700000,
+      "total_debt":     5000000,
+      "interest_expense": 600000,
+      "net_cash_flow":  7500000,
+      "loan_amount":    3000000,
+      "revenue_shock_percent": 15,
+      "electricity_cost":  400000,
+      "maintenance_capex": 900000,
+      "environmental_expense": null,
+      "directors": ["Kiran Bhat", "Neha Joshi"],
+      "registered_address": "Level 5, Prestige Tech Park, Bengaluru - 560103, Karnataka",
+      "related_parties": ["NexGen US LLC"],
+      "bank_transactions": [
+        { "counterparty": "Client A Corp",      "amount": 5000000, "type": "CREDIT", "date": "2024-01-05" },
+        { "counterparty": "Client B Global",    "amount": 4000000, "type": "CREDIT", "date": "2024-01-12" },
+        { "counterparty": "Payroll - HDFC",     "amount": 3000000, "type": "DEBIT",  "date": "2024-01-31" },
+        { "counterparty": "AWS India",          "amount": 200000,  "type": "DEBIT",  "date": "2024-01-20" }
+      ]
+    },
+
+    "sample_5_minimal_fields": {
+      "_description": "Minimal payload — only required fields provided. Tests graceful fallbacks.",
+      "company_name": "Basic Traders",
+      "sector": "trading",
+      "gst_revenue":  10000000,
+      "bank_credits":  9000000,
+      "pl_sales":      9500000
+    }
+
+  },
+
+  "verdict": {
+
+    "sample_1_strong_verdict": {
+      "_description": "Pass this to POST /verdict/verdict after running financial_analysis.",
+      "company": "Acme Manufacturing Pvt Ltd",
+      "sector": "manufacturing",
+      "cibil_score": 760,
+      "loan_amount": 15000000,
+      "loan_purpose": "Working Capital Expansion",
+      "golden_triangle": {
+        "profitability_score": 85,
+        "liquidity_score": 80,
+        "leverage_score": 82,
+        "overall_score": 83,
+        "verdict": "STRONG — Low Credit Risk"
+      },
+      "pulse_signals": {
+        "risk_level": "CLEAR",
+        "signal_count": 0,
+        "risk_signals": []
+      },
+      "stress_test": {
+        "dscr":               { "value": 3.75, "rating": "STRONG",   "description": "Comfortably services debt even under stress." },
+        "interest_coverage":  { "value": 3.75, "rating": "STRONG",   "description": "Interest easily covered; significant headroom." },
+        "leverage_ratio":     { "value": 0.83, "rating": "LOW",      "description": "Healthy leverage; debt repaid within ~2 years of EBITDA." },
+        "cash_flow_adequacy": { "value": 1.84, "rating": "STRONG",   "description": "Cash flows comfortably exceed obligations." },
+        "revenue_shock": {
+          "shock_percent": 20,
+          "post_shock_ebitda": 14400000,
+          "post_shock_coverage_ratio": 1.84,
+          "survival_pct_of_obligation": 100,
+          "survival": "RESILIENT",
+          "description": "Business survives even a severe revenue shock."
+        },
+        "overall_verdict": { "verdict": "PASS", "description": "All stress metrics are healthy. Loan recommended.", "composite_rank": 5 }
+      },
+      "network_graph": {
+        "nodes": [],
+        "edges": [],
+        "summary": {
+          "total_nodes": 5,
+          "total_edges": 4,
+          "node_type_counts": { "COMPANY": 1, "DIRECTOR": 3, "ADDRESS": 1 },
+          "edge_type_counts": { "DIRECTS": 3, "REGISTERED_AT": 1 },
+          "risk_flags": [],
+          "risk_flag_count": 0,
+          "network_risk_level": "CLEAR"
+        }
+      }
+    },
+
+    "sample_2_weak_verdict": {
+      "_description": "High-risk case — hard stops expected.",
+      "company": "Red Flag Industries Pvt Ltd",
+      "sector": "manufacturing",
+      "cibil_score": 520,
+      "loan_amount": 50000000,
+      "loan_purpose": "Plant Expansion",
+      "golden_triangle": {
+        "profitability_score": 30,
+        "liquidity_score": 25,
+        "leverage_score": 20,
+        "overall_score": 26,
+        "verdict": "CRITICAL — Do Not Lend Without Deep Investigation"
+      },
+      "pulse_signals": {
+        "risk_level": "HIGH",
+        "signal_count": 3,
+        "risk_signals": [
+          { "signal": "BANK_GST_DIVERGENCE",        "severity": "HIGH",   "message": "Bank credits deviate 50% from GST revenue.", "gap_pct": 50.0 },
+          { "signal": "ZERO_OPERATIONAL_EXPENSES",  "severity": "HIGH",   "message": "All operational cost fields are zero for an asset-heavy sector." },
+          { "signal": "PL_GST_DIVERGENCE",          "severity": "MEDIUM", "message": "P&L sales deviate 31% from GST revenue.", "gap_pct": 31.25 }
+        ]
+      },
+      "stress_test": {
+        "dscr":               { "value": 0.17, "rating": "CRITICAL", "description": "Cannot service debt from operating income alone." },
+        "interest_coverage":  { "value": 0.14, "rating": "CRITICAL", "description": "Operating income insufficient to cover interest." },
+        "leverage_ratio":     { "value": 25.0, "rating": "CRITICAL", "description": "Extremely over-leveraged. Default risk is high." },
+        "cash_flow_adequacy": { "value": null,  "rating": "UNAVAILABLE", "description": "Net cash flow not provided." },
+        "revenue_shock": {
+          "shock_percent": 20,
+          "post_shock_ebitda": 1600000,
+          "post_shock_coverage_ratio": 0.07,
+          "survival_pct_of_obligation": 6.9,
+          "survival": "FRAGILE",
+          "description": "Business cannot survive even a mild revenue shock."
+        },
+        "overall_verdict": { "verdict": "REJECT", "description": "Critical stress failure. Do not lend.", "composite_rank": 0 }
+      },
+      "network_graph": {
+        "nodes": [],
+        "edges": [],
+        "summary": {
+          "total_nodes": 18,
+          "total_edges": 17,
+          "node_type_counts": { "COMPANY": 1, "DIRECTOR": 8, "RELATED_PARTY": 6, "ADDRESS": 1, "TRANSACTION": 2 },
+          "edge_type_counts": { "DIRECTS": 8, "RELATED_TO": 6, "REGISTERED_AT": 1, "TRANSACTS_WITH": 2 },
+          "risk_flags": ["HIGH_DIRECTOR_COUNT", "HIGH_RELATED_PARTIES", "CIRCULAR_RELATED_PARTY", "SHARED_ADDRESS"],
+          "risk_flag_count": 4,
+          "network_risk_level": "HIGH"
+        }
+      }
+    }
+
+  },
+
+  "parsed_document_example": {
+    "_description": "Example of what POST /upload/upload_document returns after parsing a PDF.",
+    "status": "success",
+    "filename": "acme_annual_report_2324.pdf",
+    "data": {
+      "filename": "acme_annual_report_2324.pdf",
+      "file_size_kb": 284.5,
+      "total_pages": 3,
+      "document_type": "annual_report",
+      "company_name": "Acme Manufacturing Pvt Ltd",
+      "financial_year": "2023-24",
+      "financials": {
+        "gst_revenue":      100000000,
+        "bank_credits":      95000000,
+        "pl_sales":          98000000,
+        "ebitda":            18000000,
+        "total_debt":        40000000,
+        "interest_expense":   4800000,
+        "currency": "INR",
+        "unit": "absolute"
+      },
+      "raw_text_preview": "Company Name: Acme Manufacturing Pvt Ltd\nFinancial Year: 2023-24\nGST Revenue: 10,00,00,000\nNet Sales: 9,80,00,000\nEBITDA: 1,80,00,000 ...",
+      "parse_status": "success"
+    }
+  }
+}
